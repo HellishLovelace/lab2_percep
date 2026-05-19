@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Персептрон: распознавание bitmap</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand-mark" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div>
+        <h1>Персептрон: распознавание bitmap</h1>
+        <p>Лабораторная работа: обучение однослойной нейронной сети по дельта-правилу</p>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <nav class="tabs" aria-label="Режим работы">
+        <button class="tab active" data-view="train">Обучение</button>
+        <button class="tab" data-view="recognize">Распознавание</button>
+      </nav>
+
+      <section class="view active" id="train-view">
+        <section class="panel sample-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Обучающая выборка</h2>
+              <p id="sample-summary">12 изображений, 2 класса, 5x7 bitmap</p>
+            </div>
+            <div class="file-actions">
+              <label class="button primary">
+                Загрузить BMP
+                <input id="train-file-input" type="file" accept=".bmp,image/bmp" multiple />
+              </label>
+              <button class="button" id="load-demo">Демо из samples</button>
+            </div>
+          </div>
+          <div class="sample-grid" id="sample-grid"></div>
+        </section>
+
+        <aside class="panel settings-panel">
+          <h2>Параметры обучения</h2>
+          <div class="form-grid">
+            <label>
+              Ширина изображения
+              <input id="input-width" type="number" min="3" max="32" value="5" />
+            </label>
+            <label>
+              Высота изображения
+              <input id="input-height" type="number" min="3" max="32" value="7" />
+            </label>
+            <label>
+              Количество входов N
+              <input id="input-count" type="number" value="35" readonly />
+            </label>
+            <label>
+              Количество классов
+              <input id="class-count" type="number" min="2" max="9" value="2" />
+            </label>
+            <label>
+              Скорость обучения η
+              <input id="learning-rate" type="number" min="0.01" max="1" step="0.01" value="0.1" />
+            </label>
+            <label>
+              Максимум эпох
+              <input id="max-epochs" type="number" min="1" max="10000" value="1000" />
+            </label>
+            <label>
+              Порог ошибки Emax
+              <input id="error-threshold" type="number" min="0" max="10" step="0.01" value="0" />
+            </label>
+          </div>
+          <label class="check-row">
+            <input id="shuffle-samples" type="checkbox" checked />
+            Перемешивать выборку каждый проход
+          </label>
+          <label class="check-row">
+            <input id="log-each-sample" type="checkbox" />
+            Записывать протокол по каждому образцу
+          </label>
+          <div class="train-actions">
+            <button class="button primary wide" id="train-button">Начать обучение</button>
+            <button class="button danger wide" id="reset-model">Сбросить веса</button>
+          </div>
+          <output class="status success" id="train-status">Готово к обучению</output>
+        </aside>
+
+        <section class="panel weights-panel">
+          <h2>Текущие веса W и пороги θ</h2>
+          <div class="table-wrap">
+            <table id="weights-table"></table>
+          </div>
+        </section>
+
+        <section class="panel protocol-panel">
+          <div class="panel-head compact">
+            <h2>Протокол обучения</h2>
+            <button class="button" id="copy-protocol">Скопировать CSV</button>
+          </div>
+          <div class="table-wrap protocol-wrap">
+            <table id="protocol-table"></table>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="recognize-view">
+        <section class="panel recognition-source">
+          <div class="panel-head">
+            <div>
+              <h2>Распознаваемое изображение</h2>
+              <p>Выберите образ из общего множества или загрузите внешний BMP-файл.</p>
+            </div>
+            <label class="button primary">
+              Загрузить BMP
+              <input id="recognize-file-input" type="file" accept=".bmp,image/bmp" />
+            </label>
+          </div>
+          <label class="select-row">
+            Изображение из выборки
+            <select id="recognize-select"></select>
+          </label>
+          <div class="recognition-layout">
+            <div class="big-preview" id="recognition-preview"></div>
+            <div>
+              <h3>Вектор входов</h3>
+              <div class="input-vector" id="input-vector"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel recognition-result">
+          <h2>Результат распознавания</h2>
+          <div class="result-card">
+            <span>Класс</span>
+            <strong id="recognized-class">-</strong>
+            <small id="recognized-note">Сначала обучите персептрон</small>
+          </div>
+          <div class="table-wrap">
+            <table id="outputs-table"></table>
+          </div>
+        </section>
+
+        <section class="panel recognition-weights">
+          <h2>Веса и пороги обученной сети</h2>
+          <div class="table-wrap">
+            <table id="recognition-weights-table"></table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Алгоритм: однослойный персептрон, hardlim(net ≥ 0)</span>
+      <span>Черный пиксель = 1, белый пиксель = 0</span>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

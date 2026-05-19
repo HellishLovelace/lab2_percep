@@ -1,0 +1,54 @@
+{
+  "width": 5,
+  "height": 7,
+  "files": [
+    {
+      "file": "class0_zero_01.bmp",
+      "classId": 0
+    },
+    {
+      "file": "class0_zero_02.bmp",
+      "classId": 0
+    },
+    {
+      "file": "class0_zero_03.bmp",
+      "classId": 0
+    },
+    {
+      "file": "class0_zero_04.bmp",
+      "classId": 0
+    },
+    {
+      "file": "class0_zero_05.bmp",
+      "classId": 0
+    },
+    {
+      "file": "class0_zero_06.bmp",
+      "classId": 0
+    },
+    {
+      "file": "class1_one_01.bmp",
+      "classId": 1
+    },
+    {
+      "file": "class1_one_02.bmp",
+      "classId": 1
+    },
+    {
+      "file": "class1_one_03.bmp",
+      "classId": 1
+    },
+    {
+      "file": "class1_one_04.bmp",
+      "classId": 1
+    },
+    {
+      "file": "class1_one_05.bmp",
+      "classId": 1
+    },
+    {
+      "file": "class1_one_06.bmp",
+      "classId": 1
+    }
+  ]
+}
